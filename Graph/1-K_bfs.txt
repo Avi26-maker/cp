@@ -14,7 +14,8 @@ can notice a very low restriction for edge weights — they belong to the segmen
 Firstly, let's define an array of X queues, where X is a magic value, about which I'll tell
 a bit later, and push the first vertex to the 0's queue. Moreover, let's define an array d[
 v] — the answer for v (d[start] = 0) and an array used[v] — was v already used or not. So,
-if we're currently looking at vertex u and know the correct answer for it, we need to push each vertex w that u is connected to, to the (d[u] + "edge weight")'s queue. Because
+if we're currently looking at vertex u and know the correct answer for it, we need to push
+each vertex w that u is connected to, to the (d[u] + "edge weight")'s queue. Because
 weights are positive, d[u] will never become better. We need to keep the position of queue,
 which we're currently analyzing, for example, in variable pos. We will increase it to the
 index of first non-empty queue in the beginning of every iteration.
@@ -28,7 +29,8 @@ Code for better understanding:
 
         bfs[0].push(start);
 	d[start] = 0;
-	int pos = 0, num = 1; // I recommend to define a variable num - the number of vertexes that are in the queues
+	int pos = 0, num = 1; // I recommend to define a variable num - the number of
+	vertexes that are in the queues
 	while (num > 0)
 	{
 		while (bfs[pos % (k + 1)].empty())
@@ -54,7 +56,9 @@ Code for better understanding:
 			}
 		}
 	}
-It is easy to understand, that time complexity of this algorithm is O(N*K + M), because after analyzing each vertex we can increase pos only K times, also we have to remember about M edges.
+It is easy to understand, that time complexity of this algorithm is O(N*K + M), because
+after analyzing each vertex we can increase pos only K times, also we have to remember
+about M edges.
 
 That's all, hope you enjoyed!
 
