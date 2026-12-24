@@ -1,10 +1,28 @@
-If you are familiar with BFS (if not, I recommend to do it before reading), look at the picture. 1-K BFS also finds the shortest path in the graph, like BFS, and the only difference is that we have several queues. Let's look at this problem: Given graph with N vertexes and M edges, there's one non-zero digit on every edge. Every path corresponds to number formed by digits on edges. For each vertex, except the first, find the minimum sum of digits by the numbers corresponding to the paths from the first to it. N <= 10^7, M <= 5 * 10^7.
+If you are familiar with BFS (if not, I recommend to do it before reading), look at the 
+picture. 1-K BFS also finds the shortest path in the graph, like BFS, and the only 
+difference is that we have several queues. Let's look at this problem: Given graph with N 
+vertexes and M edges, there's one non-zero digit on every edge. Every path corresponds to 
+number formed by digits on edges. For each vertex, except the first, find the minimum sum 
+of digits by the numbers corresponding to the paths from the first to it. N <= 10^7, M <= 5
+ * 10^7.
 
-Let's rephrase the statement: "For each vertex, except the first, find the shortest path from the first to it". But restrictions don't allow us to use Dijkstra. Despite this, you can notice a very low restriction for edge weights — they belong to the segment [1;9]. "1-K" in the name of the algorithm means that exactly (here, K = 9).
+Let's rephrase the statement: "For each vertex, except the first, find the shortest path 
+from the first to it". But restrictions don't allow us to use Dijkstra. Despite this, you
+can notice a very low restriction for edge weights — they belong to the segment [1;9].
+"1-K" in the name of the algorithm means that exactly (here, K = 9).
 
-Firstly, let's define an array of X queues, where X is a magic value, about which I'll tell a bit later, and push the first vertex to the 0's queue. Moreover, let's define an array d[v] — the answer for v (d[start] = 0) and an array used[v] — was v already used or not. So, if we're currently looking at vertex u and know the correct answer for it, we need to push each vertex w that u is connected to, to the (d[u] + "edge weight")'s queue. Because weights are positive, d[u] will never become better. We need to keep the position of queue, which we're currently analyzing, for example, in variable pos. We will increase it to the index of first non-empty queue in the beginning of every iteration.
+Firstly, let's define an array of X queues, where X is a magic value, about which I'll tell
+a bit later, and push the first vertex to the 0's queue. Moreover, let's define an array d[
+v] — the answer for v (d[start] = 0) and an array used[v] — was v already used or not. So,
+if we're currently looking at vertex u and know the correct answer for it, we need to push each vertex w that u is connected to, to the (d[u] + "edge weight")'s queue. Because
+weights are positive, d[u] will never become better. We need to keep the position of queue,
+which we're currently analyzing, for example, in variable pos. We will increase it to the
+index of first non-empty queue in the beginning of every iteration.
 
-It may seem, that X is pretty big, because answer can be equal to (N — 1) * K for some vertexes. But the magic is, that X can be equal K + 1. Why can we do that? At every moment, we need only K + 1 queues, because we cannot push vertexes to queues, which index is larger pos by more than K. So, just write % (K + 1) in [] and algorithm is ready!
+It may seem, that X is pretty big, because answer can be equal to (N — 1) * K for some
+vertexes. But the magic is, that X can be equal K + 1. Why can we do that? At every moment,
+we need only K + 1 queues, because we cannot push vertexes to queues, which index is larger
+pos by more than K. So, just write % (K + 1) in [] and algorithm is ready!
 
 Code for better understanding:
 
